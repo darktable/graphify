@@ -31,8 +31,10 @@ from graphify.extractors.powershell import extract_powershell, extract_powershel
 from graphify.extractors.r import extract_r
 from graphify.extractors.razor import extract_razor
 from graphify.extractors.rust import extract_rust
+from graphify.extractors.shader import extract_glsl, extract_hlsl, extract_slang
 from graphify.extractors.sln import extract_sln
 from graphify.extractors.solidity import extract_solidity
+from graphify.extractors.spirv import extract_spirv
 from graphify.extractors.sql import extract_sql
 from graphify.extractors.terraform import extract_terraform
 from graphify.extractors.verilog import extract_verilog
@@ -54,7 +56,9 @@ LANGUAGE_EXTRACTORS: dict[str, Callable[[Path], dict]] = {
     "elixir": extract_elixir,
     "erlang": extract_erlang,
     "fortran": extract_fortran,
+    "glsl": extract_glsl,
     "go": extract_go,
+    "hlsl": extract_hlsl,
     "json": extract_json,
     "julia": extract_julia,
     "lazarus_form": extract_lazarus_form,
@@ -66,8 +70,10 @@ LANGUAGE_EXTRACTORS: dict[str, Callable[[Path], dict]] = {
     "r": extract_r,
     "razor": extract_razor,
     "rust": extract_rust,
+    "slang": extract_slang,
     "sln": extract_sln,
     "solidity": extract_solidity,
+    "spirv": extract_spirv,
     "sql": extract_sql,
     "terraform": extract_terraform,
     "verilog": extract_verilog,

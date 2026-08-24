@@ -76,7 +76,7 @@ name = "autograd"
 version = "1.9.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
+    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/9d/ac/4a8b58364ba865ab545251edbe475e5a35326814a5d274a2211d33ed8a5d/autograd-1.9.1.tar.gz", hash = "sha256:7818c5c69ddf9efb7da74097bd741a4c7920133f41966f68537223a15ef798bc", size = 2566975, upload-time = "2026-07-02T07:43:58.255Z" }
 wheels = [
@@ -462,7 +462,7 @@ resolution-markers = [
     "python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
+    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/58/01/1253e6698a07380cd31a736d248a3f2a50a7c88779a1813da27503cadc2a/contourpy-1.3.3.tar.gz", hash = "sha256:083e12155b210502d0bca491432bb04d56dc3432f95a979b429f2848c3dbe880", size = 13466174, upload-time = "2025-07-26T12:03:12.549Z" }
 wheels = [
@@ -548,7 +548,7 @@ resolution-markers = [
     "python_full_version == '3.13.*'",
 ]
 dependencies = [
-    { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
+    { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/83/5a/a55177dd22553a277388e8a1b3220e92de91bacb28356cdc73caa240121d/contourpy-1.4.0.tar.gz", hash = "sha256:20156f5a1ac4f8ce02656e39a61e82164a3d359796dc8026f75b062783d500e1", size = 13323726, upload-time = "2026-09-11T19:05:05.808Z" }
 wheels = [
@@ -986,9 +986,9 @@ name = "gensim"
 version = "4.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
-    { name = "smart-open", marker = "python_full_version < '3.13'" },
+    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" } },
+    { name = "smart-open" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/1a/80/fe9d2e1ace968041814dbcfce4e8499a643a36c41267fa4b6c4f54cce420/gensim-4.4.0.tar.gz", hash = "sha256:a3f5b626da5518e79a479140361c663089fe7998df8ba52d56e1ded71ac5bdf5", size = 23260095, upload-time = "2025-10-18T02:06:45.962Z" }
 wheels = [
@@ -1027,8 +1027,10 @@ dependencies = [
     { name = "tree-sitter-cpp" },
     { name = "tree-sitter-elixir" },
     { name = "tree-sitter-fortran" },
+    { name = "tree-sitter-glsl" },
     { name = "tree-sitter-go" },
     { name = "tree-sitter-groovy" },
+    { name = "tree-sitter-hlsl" },
     { name = "tree-sitter-java" },
     { name = "tree-sitter-javascript" },
     { name = "tree-sitter-json" },
@@ -1042,6 +1044,7 @@ dependencies = [
     { name = "tree-sitter-ruby" },
     { name = "tree-sitter-rust" },
     { name = "tree-sitter-scala" },
+    { name = "tree-sitter-slang" },
     { name = "tree-sitter-swift" },
     { name = "tree-sitter-typescript" },
     { name = "tree-sitter-verilog" },
@@ -1281,10 +1284,12 @@ requires-dist = [
     { name = "tree-sitter-dm", marker = "extra == 'dm'", specifier = ">=0.25,<0.26" },
     { name = "tree-sitter-elixir", specifier = ">=0.3,<0.5" },
     { name = "tree-sitter-fortran", specifier = ">=0.6,<0.8" },
+    { name = "tree-sitter-glsl", specifier = ">=0.2.0,<0.3" },
     { name = "tree-sitter-go", specifier = ">=0.23,<0.26" },
     { name = "tree-sitter-groovy", specifier = ">=0.1,<0.3" },
     { name = "tree-sitter-hcl", marker = "extra == 'all'" },
     { name = "tree-sitter-hcl", marker = "extra == 'terraform'" },
+    { name = "tree-sitter-hlsl", specifier = ">=0.2.0,<0.3" },
     { name = "tree-sitter-java", specifier = ">=0.23,<0.25" },
     { name = "tree-sitter-javascript", specifier = ">=0.23,<0.26" },
     { name = "tree-sitter-json", specifier = ">=0.23,<0.26" },
@@ -1305,6 +1310,7 @@ requires-dist = [
     { name = "tree-sitter-ruby", specifier = ">=0.23,<0.25" },
     { name = "tree-sitter-rust", specifier = ">=0.23,<0.25" },
     { name = "tree-sitter-scala", specifier = ">=0.23,<0.27" },
+    { name = "tree-sitter-slang", specifier = ">=0.3.1,<0.4" },
     { name = "tree-sitter-solidity", marker = "extra == 'all'", specifier = "==1.2.13" },
     { name = "tree-sitter-solidity", marker = "extra == 'solidity'", specifier = "==1.2.13" },
     { name = "tree-sitter-sql", marker = "extra == 'all'" },
@@ -1350,24 +1356,24 @@ name = "graspologic"
 version = "3.4.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "anytree", marker = "python_full_version < '3.13'" },
-    { name = "beartype", marker = "python_full_version < '3.13'" },
-    { name = "future", marker = "python_full_version < '3.13'" },
-    { name = "gensim", marker = "python_full_version < '3.13'" },
-    { name = "graspologic-native", marker = "python_full_version < '3.13'" },
-    { name = "hyppo", marker = "python_full_version < '3.13'" },
-    { name = "joblib", marker = "python_full_version < '3.13'" },
-    { name = "matplotlib", marker = "python_full_version < '3.13'" },
-    { name = "networkx", version = "3.6.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "anytree" },
+    { name = "beartype" },
+    { name = "future" },
+    { name = "gensim" },
+    { name = "graspologic-native" },
+    { name = "hyppo" },
+    { name = "joblib" },
+    { name = "matplotlib" },
+    { name = "networkx", version = "3.6.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version != '3.12.*'" },
     { name = "networkx", version = "3.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.12.*'" },
-    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
-    { name = "pot", marker = "python_full_version < '3.13'" },
-    { name = "scikit-learn", marker = "python_full_version < '3.13'" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
-    { name = "seaborn", marker = "python_full_version < '3.13'" },
-    { name = "statsmodels", marker = "python_full_version < '3.13'" },
-    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
-    { name = "umap-learn", marker = "python_full_version < '3.13'" },
+    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "pot" },
+    { name = "scikit-learn" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" } },
+    { name = "seaborn" },
+    { name = "statsmodels" },
+    { name = "typing-extensions" },
+    { name = "umap-learn" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/91/bb/0fe2ef85ea775e7b8416b2cf90097aa4b5e0c9c2271d7fe6789bab27d0ca/graspologic-3.4.4.tar.gz", hash = "sha256:79878caf367da3e89046a4ec94291c5b1a5da569f19fdd879d8b45c3563d7110", size = 5134258, upload-time = "2025-09-08T21:44:01.969Z" }
 wheels = [
@@ -1433,8 +1439,8 @@ name = "httpcore2"
 version = "2.16.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "h11", marker = "python_full_version >= '3.13' or sys_platform != 'emscripten'" },
-    { name = "truststore", marker = "python_full_version >= '3.13' or sys_platform != 'emscripten'" },
+    { name = "h11" },
+    { name = "truststore" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/c0/61/afa9d6b7452f9eca73f73d45324eb0bb52f098fd5e6049bf6b8263be9b4e/httpcore2-2.16.0.tar.gz", hash = "sha256:c72cd0413563b17e1cd8354677dff887466f8ec2551679759e93126534428643", size = 69886, upload-time = "2026-10-21T07:09:45.31Z" }
 wheels = [
@@ -1585,15 +1591,15 @@ name = "hyppo"
 version = "0.5.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "autograd", marker = "python_full_version < '3.13'" },
-    { name = "future", marker = "python_full_version < '3.13'" },
-    { name = "numba", marker = "python_full_version < '3.13'" },
-    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
-    { name = "pandas", marker = "python_full_version < '3.13'" },
-    { name = "patsy", marker = "python_full_version < '3.13'" },
-    { name = "scikit-learn", marker = "python_full_version < '3.13'" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
-    { name = "statsmodels", marker = "python_full_version < '3.13'" },
+    { name = "autograd" },
+    { name = "future" },
+    { name = "numba" },
+    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "pandas" },
+    { name = "patsy" },
+    { name = "scikit-learn" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" } },
+    { name = "statsmodels" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/dd/a6/0d84fe8486a1447da8bdb8ebb249d525fd8c1d0fe038bceb003c6e0513f9/hyppo-0.5.2.tar.gz", hash = "sha256:4634d15516248a43d25c241ed18beeb79bb3210360f7253693b3f154fe8c9879", size = 125115, upload-time = "2025-05-24T18:33:27.418Z" }
 wheels = [
@@ -1742,7 +1748,7 @@ name = "joblib"
 version = "1.6.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cloudpickle", marker = "python_full_version < '3.13'" },
+    { name = "cloudpickle" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/d5/1d/537ab090f302b838943a1b56497dd53059b9a9b46a074936470173a2e207/joblib-1.6.0.tar.gz", hash = "sha256:2ccc96785b12046c08fd6d55839c12857831b54a3c1673ffadd2f04bfc4eda03", size = 327903, upload-time = "2026-08-31T09:39:04.122Z" }
 wheels = [
@@ -2285,8 +2291,8 @@ name = "numba"
 version = "0.68.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "llvmlite", marker = "python_full_version < '3.13'" },
-    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
+    { name = "llvmlite" },
+    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/4e/cd/e8280f9ffa30fea9fabc5341223701231fcc5d53a31f51419d42d4bec3a6/numba-0.68.0.tar.gz", hash = "sha256:8a781de54b980b98f43bff7f1093701b5f07c80d031c7cfa8a87493d8bf73f2d", size = 2855363, upload-time = "2026-09-30T15:05:44.721Z" }
 wheels = [
@@ -2504,9 +2510,9 @@ name = "pandas"
 version = "3.0.6"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
-    { name = "python-dateutil", marker = "python_full_version < '3.13'" },
-    { name = "tzdata", marker = "(python_full_version < '3.13' and sys_platform == 'emscripten') or (python_full_version < '3.13' and sys_platform == 'win32')" },
+    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "python-dateutil" },
+    { name = "tzdata", marker = "sys_platform == 'emscripten' or sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/e2/17/d7b106e05bfa642e8694451e7d3d759c6a241c5386a5d962e4f66c047e06/pandas-3.0.6.tar.gz", hash = "sha256:66b07ef7315a31bfe1089cd3d71a7de781c9dca986762d0b4fe7c0ef17465d10", size = 4667686, upload-time = "2026-09-17T23:23:18.345Z" }
 wheels = [
@@ -2574,8 +2580,8 @@ name = "patsy"
 version = "1.0.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
-    { name = "packaging", marker = "python_full_version < '3.13'" },
+    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "packaging" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/08/e3/950e513affdfe1c1864397b4f40d6ed06ec1b54f608e462c27f151dd72df/patsy-1.0.3.tar.gz", hash = "sha256:79ebf4c93ff4d296e58a9d5be2b2ee31bd49d737cf11d70ffbd8a44b2de42e65", size = 399992, upload-time = "2026-08-29T21:35:32.258Z" }
 wheels = [
@@ -2729,8 +2735,8 @@ name = "pot"
 version = "0.9.7.post1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
+    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/8f/e3/61271810cdea79e869531bbfcbc2b5a1d94e88ec5ebdd32ed81aa2ff40cc/pot-0.9.7.post1.tar.gz", hash = "sha256:2edd70845047ac2d378487b980a2bffb5ff58e9b92b7133896ff5753f6300cec", size = 1842013, upload-time = "2026-07-29T09:01:39.843Z" }
 wheels = [
@@ -3033,11 +3039,11 @@ name = "pynndescent"
 version = "0.6.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "joblib", marker = "python_full_version < '3.13'" },
-    { name = "llvmlite", marker = "python_full_version < '3.13'" },
-    { name = "numba", marker = "python_full_version < '3.13'" },
-    { name = "scikit-learn", marker = "python_full_version < '3.13'" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
+    { name = "joblib" },
+    { name = "llvmlite" },
+    { name = "numba" },
+    { name = "scikit-learn" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/4a/fb/7f58c397fb31666756457ee2ac4c0289ef2daad57f4ae4be8dec12f80b03/pynndescent-0.6.0.tar.gz", hash = "sha256:7ffde0fb5b400741e055a9f7d377e3702e02250616834231f6c209e39aac24f5", size = 2992987, upload-time = "2026-01-08T21:29:58.943Z" }
 wheels = [
@@ -3640,11 +3646,11 @@ name = "scikit-learn"
 version = "1.9.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "joblib", marker = "python_full_version < '3.13'" },
-    { name = "narwhals", marker = "python_full_version < '3.13'" },
-    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
-    { name = "threadpoolctl", marker = "python_full_version < '3.13'" },
+    { name = "joblib" },
+    { name = "narwhals" },
+    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" } },
+    { name = "threadpoolctl" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/d2/eb/eaf5e07fcc0da7149b0e084f24e54edd7441b9a89ce7e034032ae97fe3a0/scikit_learn-1.9.1.tar.gz", hash = "sha256:629cada3e33e2b9bf376cdc7614a47a4140b8aedc1d836579e359736fbd82977", size = 7786908, upload-time = "2026-09-10T18:34:04.679Z" }
 wheels = [
@@ -3693,7 +3699,7 @@ resolution-markers = [
     "python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
+    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/7a/97/5a3609c4f8d58b039179648e62dd220f89864f56f7357f5d4f45c29eb2cc/scipy-1.17.1.tar.gz", hash = "sha256:95d8e012d8cb8816c226aef832200b1d45109ed4464303e997c5b13122b297c0", size = 30573822, upload-time = "2026-02-23T00:26:24.851Z" }
 wheels = [
@@ -3768,7 +3774,7 @@ resolution-markers = [
     "python_full_version == '3.13.*'",
 ]
 dependencies = [
-    { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
+    { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/7e/74/66de6258867beb2ef08f35f9f2ac017a52cacd5081714d239ff1a442d458/scipy-1.18.1.tar.gz", hash = "sha256:52c4b7422442aba924d03ad4019852b08a92e64ea187b933135687bfe2747307", size = 30781235, upload-time = "2026-08-21T23:28:50.599Z" }
 wheels = [
@@ -3819,9 +3825,9 @@ name = "seaborn"
 version = "0.13.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "matplotlib", marker = "python_full_version < '3.13'" },
-    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
-    { name = "pandas", marker = "python_full_version < '3.13'" },
+    { name = "matplotlib" },
+    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "pandas" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/86/59/a451d7420a77ab0b98f7affa3a1d78a313d2f7281a57afb1a34bae8ab412/seaborn-0.13.2.tar.gz", hash = "sha256:93e60a40988f4d65e9f4885df477e2fdaff6b73a9ded434c1ab356dd57eefff7", size = 1457696, upload-time = "2024-01-25T13:21:52.551Z" }
 wheels = [
@@ -3851,7 +3857,7 @@ name = "smart-open"
 version = "8.0.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "wrapt", marker = "python_full_version < '3.13'" },
+    { name = "wrapt" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/68/e3/1fb5c310b1f55d99ba51cb81b8f1a0e4b5f89be44de69405aeeb12814778/smart_open-8.0.4.tar.gz", hash = "sha256:8cff8321f0b0ae4bd9cb0cd0c507c135ad6aa980171248fca520b645fd6ff717", size = 62316, upload-time = "2026-10-17T19:34:45.106Z" }
 wheels = [
@@ -3916,11 +3922,11 @@ name = "statsmodels"
 version = "0.14.6"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
-    { name = "packaging", marker = "python_full_version < '3.13'" },
-    { name = "pandas", marker = "python_full_version < '3.13'" },
-    { name = "patsy", marker = "python_full_version < '3.13'" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
+    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "packaging" },
+    { name = "pandas" },
+    { name = "patsy" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/0d/81/e8d74b34f85285f7335d30c5e3c2d7c0346997af9f3debf9a0a9a63de184/statsmodels-0.14.6.tar.gz", hash = "sha256:4d17873d3e607d398b85126cd4ed7aad89e4e9d89fc744cdab1af3189a996c2a", size = 20689085, upload-time = "2025-12-05T23:08:39.522Z" }
 wheels = [
@@ -4303,6 +4309,21 @@ wheels = [
 ]
 
 [[package]]
+name = "tree-sitter-glsl"
+version = "0.2.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/8e/8f/c2826cfce74a25e962b6f9b7f41ef8a57b61527c0eb4b43629f0b3a610d3/tree_sitter_glsl-0.2.0.tar.gz", hash = "sha256:6f9cf42b8472b823021bca0f16706b7b5cc4f496b75d342a0cdc127186f099f1", size = 324884, upload-time = "2025-03-16T17:17:54.98Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b0/79/9312e029f17e52361d4cb37dd28553a2ee792dfe1846c24a50c4ea2469b7/tree_sitter_glsl-0.2.0-cp38-abi3-macosx_10_9_x86_64.whl", hash = "sha256:f74ae3ccb710d87588ac748b6ac2ca54a50074a7211f87c563cae8ac50e39208", size = 95173, upload-time = "2025-03-16T17:17:46.372Z" },
+    { url = "https://files.pythonhosted.org/packages/88/d5/2ae87aebe53c56222a9c66cadbf79766a5aaa3975c9923bc03b1097c8ec4/tree_sitter_glsl-0.2.0-cp38-abi3-macosx_11_0_arm64.whl", hash = "sha256:52b464cc679b6e84e13c4fd7906fa4b42086402aaa732d87d77feac6203f557c", size = 102336, upload-time = "2025-03-16T17:17:47.566Z" },
+    { url = "https://files.pythonhosted.org/packages/06/c3/48713faaffc5963629a0442d564970cfafcfed026a0c210b3aeb2978ccf5/tree_sitter_glsl-0.2.0-cp38-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:51db5d26f329437362c18db3e99a25dff9f5099a8daf28ffabe8c6cdecc4fb41", size = 128447, upload-time = "2025-03-16T17:17:48.576Z" },
+    { url = "https://files.pythonhosted.org/packages/f7/a6/eed4db6085ba645f291d4ae3b640adc591e9eae2755d7c02d502eecb1110/tree_sitter_glsl-0.2.0-cp38-abi3-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:1f22b28c5a32794ebf3ac5db4c1cc6ef4b4d8870e700df415e9fb3819b359ad6", size = 114637, upload-time = "2025-03-16T17:17:49.733Z" },
+    { url = "https://files.pythonhosted.org/packages/a7/08/cb37ae2019fdc46940abf6e3f6ab4dcf8d5ca366eb2e4afc2945b1e85520/tree_sitter_glsl-0.2.0-cp38-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:449cb984a8f10fe54f18a87b31dce2014efd39b76a415605682fdda711be9c4a", size = 110274, upload-time = "2025-03-16T17:17:50.883Z" },
+    { url = "https://files.pythonhosted.org/packages/ea/f1/dcef49a57b66dcdeb0a0737094640db3b7c2dd0b2443e17dbde62db3871b/tree_sitter_glsl-0.2.0-cp38-abi3-win_amd64.whl", hash = "sha256:6d35e1d56aa634afc73ca75c465e47633109a38c62e37dc5b874b6566219edc8", size = 98941, upload-time = "2025-03-16T17:17:52.025Z" },
+    { url = "https://files.pythonhosted.org/packages/5b/0f/31af6131dfc4fb9639e0991be93a66c2ef337a92fa680eab5b1c7d29b153/tree_sitter_glsl-0.2.0-cp38-abi3-win_arm64.whl", hash = "sha256:44f2186deba51ff2cda58a42a45b4356792b1945482aaf896c540eea59c7eb57", size = 96793, upload-time = "2025-03-16T17:17:53.2Z" },
+]
+
+[[package]]
 name = "tree-sitter-go"
 version = "0.25.0"
 source = { registry = "https://pypi.org/simple" }
@@ -4346,6 +4367,21 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/f4/40/cc843f07210caa0a2e2a2b3581f93c917ed2139cb0851b32f4852141c95c/tree_sitter_hcl-1.2.0-cp310-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:5b6c6aaccfca2fde4fcce52aa88d8c3756f44d407b8584fc3cff581d8765b4b7", size = 51638, upload-time = "2025-06-16T13:36:53.684Z" },
     { url = "https://files.pythonhosted.org/packages/27/a6/f15096c138eccc0c68b7254c75a8121bab326b62920f2d259079b2d6a7d0/tree_sitter_hcl-1.2.0-cp310-abi3-win_amd64.whl", hash = "sha256:4ac026d83d72216444963dfb603fc3e1806aca0a5cb3c236d14e82f20fb7b5de", size = 32556, upload-time = "2025-06-16T13:36:54.615Z" },
     { url = "https://files.pythonhosted.org/packages/be/de/e8dbfe36c70954dac62da4ca9a2fcff067eb097b48bd4b55fc836b2efd81/tree_sitter_hcl-1.2.0-cp310-abi3-win_arm64.whl", hash = "sha256:689425894a69423301e0e05faff472317e7ab4013767bce4a33b9234778c275e", size = 30948, upload-time = "2025-06-16T13:36:55.251Z" },
+]
+
+[[package]]
+name = "tree-sitter-hlsl"
+version = "0.2.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/bf/ce/a978dc57a9f55e5d92ec083384e9cc3a9915d2552bc737927ae55c9f1182/tree_sitter_hlsl-0.2.0.tar.gz", hash = "sha256:ffea5b959300fab62006fc7aed7caebc34fd80efae5a903cc10498b6e96db52e", size = 1195703, upload-time = "2025-03-23T15:34:27.812Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/be/91/7a61c24dd41e225b9a88d2846a1bc798782c04e0589fd79578e9d26ab6ef/tree_sitter_hlsl-0.2.0-cp38-abi3-macosx_10_9_x86_64.whl", hash = "sha256:02de9422f7bfd66d34b57ce3f6a7ac2fd8a6b405709172fcab813cbbda20e612", size = 322655, upload-time = "2025-03-23T15:34:17.729Z" },
+    { url = "https://files.pythonhosted.org/packages/26/11/6e708bb10e96da9d1f0dfc6f26353ebc49e43a55b774256b910013c3f9ef/tree_sitter_hlsl-0.2.0-cp38-abi3-macosx_11_0_arm64.whl", hash = "sha256:e0f3e58ef6b00870e7c467a55cf275b9effe983a7eacc447670ac55debc92e2f", size = 354997, upload-time = "2025-03-23T15:34:19.16Z" },
+    { url = "https://files.pythonhosted.org/packages/8d/ae/aa71543840e1af974facf819130ae3bbe529c4e59f683299b331ae4c165b/tree_sitter_hlsl-0.2.0-cp38-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:988ef215b3de6ba98edf446c9c1918c944d0f99d74a7a1a245fd24633c966335", size = 370587, upload-time = "2025-03-23T15:34:20.489Z" },
+    { url = "https://files.pythonhosted.org/packages/e0/dd/09e0eaddcaeeeb00827e160b36d3c11876606a1ad518d5fa11cdf12fcccc/tree_sitter_hlsl-0.2.0-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:7fc5abc930311a9fd016d13c3fb02a0eb0490ec9f79759e8fd1fbb4309065b26", size = 352017, upload-time = "2025-03-23T15:34:21.846Z" },
+    { url = "https://files.pythonhosted.org/packages/5b/4a/b4094559308d6c630987566d805a939235d415a94c5ccdf2a134649f1ca4/tree_sitter_hlsl-0.2.0-cp38-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:60fa9585af1af5ac3ad10747c81ae1cd7707dfdd77b14c497df4b6e802a2dcb7", size = 343508, upload-time = "2025-03-23T15:34:23.153Z" },
+    { url = "https://files.pythonhosted.org/packages/41/24/09b11e0d55171ad58d8c9d7aab78383015cea0e9e15453723445f455b7f5/tree_sitter_hlsl-0.2.0-cp38-abi3-win_amd64.whl", hash = "sha256:04089a16aeea8056ac66cf2fa44fe4afac2eebcef363ed0ce911f0bd0617a22b", size = 325518, upload-time = "2025-03-23T15:34:25.392Z" },
+    { url = "https://files.pythonhosted.org/packages/12/1f/39670f5e95930b595343a8e6ee73864d4985af6095528a23fa1a18f07beb/tree_sitter_hlsl-0.2.0-cp38-abi3-win_arm64.whl", hash = "sha256:9d085839b79d23ea8b7ec80f5be4ff6ef48b49f52c0fa44220f4210eb57dab65", size = 321951, upload-time = "2025-03-23T15:34:26.408Z" },
 ]
 
 [[package]]
@@ -4603,6 +4639,21 @@ wheels = [
 ]
 
 [[package]]
+name = "tree-sitter-slang"
+version = "0.3.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/00/e7/b53e1b49e4ba6167e9edf661ac67d16c9f90233d3872e82482f75244285a/tree_sitter_slang-0.3.1.tar.gz", hash = "sha256:1f8c432d3a4a752555f409217ad789c9db044db097f4dc5a6973d4cb45b1f8de", size = 1635962, upload-time = "2025-07-29T19:18:46.504Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/fa/db/03b6d8234b682424eafac8766551e652ecd06ac0fd2666c0f415cbbca77b/tree_sitter_slang-0.3.1-cp38-abi3-macosx_10_9_x86_64.whl", hash = "sha256:8c711f72403ebdeb55ec6d283777a6f5243e6c1ffde1d8092457e93a6eadc715", size = 414361, upload-time = "2025-07-29T19:18:39.143Z" },
+    { url = "https://files.pythonhosted.org/packages/4b/ed/bb573231b7951bfd8634a78974605e09fb6c9a1d558dce829d8170e243df/tree_sitter_slang-0.3.1-cp38-abi3-macosx_11_0_arm64.whl", hash = "sha256:1939743e82eb3015568ced80cf258ec184417c9c9365beed6d7e1fefc19eee07", size = 458312, upload-time = "2025-07-29T19:18:40.191Z" },
+    { url = "https://files.pythonhosted.org/packages/61/7c/887541ce81c7096fed525ff001355d52f7dbeb341e7006e11e93e384a815/tree_sitter_slang-0.3.1-cp38-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:9bb04169699598db8889e1147bfba3509e3067094b9c079fb91e1aa983898926", size = 467605, upload-time = "2025-07-29T19:18:41.117Z" },
+    { url = "https://files.pythonhosted.org/packages/f7/6a/8ffaf3548713636538c3ffc808ef9f41d71741de82861ec78aed5e0447f9/tree_sitter_slang-0.3.1-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:689fd611e80928075a7549336ae60891b2a2896d5915567a48f277ffc03d5884", size = 445274, upload-time = "2025-07-29T19:18:42.023Z" },
+    { url = "https://files.pythonhosted.org/packages/92/5f/4d997eb7c3ff409979dafeeee6224db6c3ffb2051d9aaf600901cebe779d/tree_sitter_slang-0.3.1-cp38-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:10ed8dfcc531f723512a467785d5b5166f5e9fcafa751cb97853fa03b0cc5b53", size = 436393, upload-time = "2025-07-29T19:18:43.426Z" },
+    { url = "https://files.pythonhosted.org/packages/af/59/a51703c24be24793b47f6ddc8f268c1718fe4301cc86840712c4b0d4aa0c/tree_sitter_slang-0.3.1-cp38-abi3-win_amd64.whl", hash = "sha256:20b9880d74dc19e53980347d6ade5dec9510ca6a74a8ded7fcce4796a0ed4d48", size = 420750, upload-time = "2025-07-29T19:18:44.385Z" },
+    { url = "https://files.pythonhosted.org/packages/9d/77/0925872bfe36d5c894b6b69e1459207ea2c144cc506e1df7e597bd11286d/tree_sitter_slang-0.3.1-cp38-abi3-win_arm64.whl", hash = "sha256:8d3f1724a1fa850b5ad264810de91a8aa4e4b517f894097f1eb049bcc4cbb86b", size = 416731, upload-time = "2025-07-29T19:18:45.524Z" },
+]
+
+[[package]]
 name = "tree-sitter-solidity"
 version = "1.2.13"
 source = { registry = "https://pypi.org/simple" }
@@ -4765,12 +4816,12 @@ name = "umap-learn"
 version = "0.5.12"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numba", marker = "python_full_version < '3.13'" },
-    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
-    { name = "pynndescent", marker = "python_full_version < '3.13'" },
-    { name = "scikit-learn", marker = "python_full_version < '3.13'" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
-    { name = "tqdm", marker = "python_full_version < '3.13'" },
+    { name = "numba" },
+    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "pynndescent" },
+    { name = "scikit-learn" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" } },
+    { name = "tqdm" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/02/ee/af4171241117f85c74b5ca6448ea1033cc28d599c13651d67289bacd4083/umap_learn-0.5.12.tar.gz", hash = "sha256:6aff02ecac5f2aad9f3c65ee518d7ae93e1a985ae38721fdcffceee4232c33c7", size = 96672, upload-time = "2026-04-08T20:03:54.012Z" }
 wheels = [
@@ -4791,8 +4842,8 @@ name = "uvicorn"
 version = "0.54.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "click", marker = "python_full_version >= '3.13' or sys_platform != 'emscripten'" },
-    { name = "h11", marker = "python_full_version >= '3.13' or sys_platform != 'emscripten'" },
+    { name = "click" },
+    { name = "h11" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/da/34/30e9280707135d2cfc589dfff3cb796bd07a3aeb1a3e415ba09dd89d7bb4/uvicorn-0.54.0.tar.gz", hash = "sha256:a2e33cbfaa0306f8e6b0c13e0cb89d7d7a2da3e62b90c66e18c33d9807b28620", size = 112283, upload-time = "2026-09-25T06:52:37.601Z" }
 wheels = [

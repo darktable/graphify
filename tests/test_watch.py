@@ -46,6 +46,7 @@ def test_watched_extensions_includes_code():
     assert ".ts" in _WATCHED_EXTENSIONS
     assert ".go" in _WATCHED_EXTENSIONS
     assert ".rs" in _WATCHED_EXTENSIONS
+    assert {".hlsl", ".hlsli", ".glsl", ".slang", ".spv"} <= _WATCHED_EXTENSIONS
 
 def test_verilog_header_triggers_code_rebuild_without_llm(tmp_path):
     header = tmp_path / "defs.vh"
