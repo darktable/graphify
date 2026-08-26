@@ -460,7 +460,7 @@ def test_a_stale_gemini_skill_gets_the_warning_too(monkeypatch, capsys):
     mainmod._run_cli()
 
     err = capsys.readouterr().err
-    assert f"warning: skill at {dst.parent} is from graphify {OLD}" in err
+    assert f"warning: {mainmod._skill_label(dst)}: skill is from graphify {OLD}" in err
     assert "graphify install --platform gemini" in err
 
 
@@ -491,7 +491,7 @@ def test_version_and_help_leave_a_stale_skill_alone(monkeypatch, capsys, argv):
     assert _stamp(dst) == OLD
     assert dst.read_text(encoding="utf-8") == OLD_BODY
     assert not dst.with_name("SKILL.md.bak").exists()
-    assert f"warning: skill at {dst.parent} is from graphify {OLD}" in capsys.readouterr().err
+    assert f"warning: {mainmod._skill_label(dst)}: skill is from graphify {OLD}" in capsys.readouterr().err
 
 
 def test_help_text_given_to_a_free_text_command_still_refreshes(monkeypatch):
@@ -514,7 +514,7 @@ def test_what_the_refresh_skips_still_gets_the_warning(monkeypatch, capsys):
 
     err = capsys.readouterr().err
     assert _stamp(dst) == OLD
-    assert f"warning: skill at {dst.parent} is from graphify {OLD}" in err
+    assert f"warning: {mainmod._skill_label(dst)}: skill is from graphify {OLD}" in err
 
 
 def test_graphify_update_refreshes_before_it_runs(monkeypatch, capsys):

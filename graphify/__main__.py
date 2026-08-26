@@ -171,6 +171,47 @@ def __getattr__(name: str) -> str:
 
 
 
+def _skill_label(skill_dst: Path) -> str:
+    """Directory to name in a skill warning.
+
+    The warnings fire once per install location and used to name none of them,
+    so a user with several agent platforms installed saw the same sentence
+    repeated with no way to tell which dir to fix. Reports the skill dir
+    (SKILL.md's parent), shortened to ~ when it is under the home dir.
+    """
+    d = skill_dst.parent
+    try:
+        return "~/" + d.relative_to(Path.home()).as_posix()
+    except ValueError:
+        return str(d)
+
+
+def _skill_dst_platforms(skill_dst: Path) -> "list[str]":
+    """The platforms that install their skill into *skill_dst*."""
+    try:
+        return [
+            name for name in _skill_platforms()
+            if _platform_skill_destination(name) == skill_dst
+        ]
+    except Exception:
+        return []
+
+
+def _skill_repair_command(platform_names: "list[str]") -> str:
+    """The exact `graphify install` invocation that refreshes one skill dir.
+
+    `--platform` accepts exactly ONE value (the "P|P" in its usage line means
+    "or", not a list), so a dir that several platforms write to cannot be named
+    by a single --platform value - and picking one arbitrarily can install the
+    wrong variant, since e.g. claude and windows share ~/.claude/skills but
+    ship different skill bodies. For those, plain `graphify install` is the
+    correct advice: it is what resolves the platform choice in the first place.
+    """
+    if len(platform_names) == 1:
+        return f"graphify install --platform {platform_names[0]}"
+    return "graphify install"
+
+
 def _check_skill_version(skill_dst: Path, platform_names: "list[str] | None" = None) -> None:
     """Warn if the installed skill is from an older graphify version.
 
@@ -184,13 +225,7 @@ def _check_skill_version(skill_dst: Path, platform_names: "list[str] | None" = N
     marker by hand cleared it.
     """
     if platform_names is None:
-        try:
-            platform_names = [
-                name for name in _skill_platforms()
-                if _platform_skill_destination(name) == skill_dst
-            ]
-        except Exception:
-            platform_names = []
+        platform_names = _skill_dst_platforms(skill_dst)
     version_file = skill_dst.parent / ".graphify_version"
     try:
         if not version_file.exists():
@@ -202,7 +237,8 @@ def _check_skill_version(skill_dst: Path, platform_names: "list[str] | None" = N
     except OSError:
         return
     if not skill_exists:
-        print("  warning: skill dir exists but SKILL.md is missing. Run 'graphify install' to repair.", file=sys.stderr)
+        print(f"  warning: {_skill_label(skill_dst)}: skill dir exists but SKILL.md is missing. "
+              f"Run 'graphify install' to repair.", file=sys.stderr)
         return
     # A progressive SKILL.md links to its references/ sidecar. If the body points
     # at references/ but the dir is gone (manual delete, partial upgrade), the
@@ -212,7 +248,8 @@ def _check_skill_version(skill_dst: Path, platform_names: "list[str] | None" = N
     except OSError:
         body = ""
     if "references/" in body and not (skill_dst.parent / "references").exists():
-        print("  warning: skill references/ sidecar is missing. Run 'graphify install' to repair.", file=sys.stderr)
+        print(f"  warning: {_skill_label(skill_dst)}: skill references/ sidecar is missing. "
+              f"Run 'graphify install' to repair.", file=sys.stderr)
     try:
         installed = version_file.read_text(encoding="utf-8").strip()
     except OSError:
@@ -225,21 +262,21 @@ def _check_skill_version(skill_dst: Path, platform_names: "list[str] | None" = N
             # skill. The real fix is to upgrade the package (#1568). Common for a stale
             # `uv tool` CLI, or a contributor whose dev checkout stamped a newer skill.
             print(
-                f"  warning: skill is from graphify {installed}, but the package is "
+                f"  warning: {_skill_label(skill_dst)}: skill is from graphify {installed}, but the package is "
                 f"{__version__} (older). Upgrade the package "
                 f"(e.g. 'uv tool upgrade graphifyy' or 'pip install -U graphifyy'); "
                 f"running 'graphify install' would downgrade the skill.",
                 file=sys.stderr,
             )
         else:
-            _cmd = (
-                f"graphify install --platform {platform_names[0]}"
-                if platform_names else "graphify install"
+            _cmd = _skill_repair_command(platform_names)
+            _hint = (
+                " (a plain 'graphify install' refreshes only the detected platform)"
+                if _cmd != "graphify install" else ""
             )
             print(
-                f"  warning: skill at {skill_dst.parent} is from graphify {installed}, "
-                f"package is {__version__}. Run '{_cmd}' to update it "
-                f"(a plain 'graphify install' refreshes only the detected platform).",
+                f"  warning: {_skill_label(skill_dst)}: skill is from graphify {installed}, "
+                f"package is {__version__}. Run '{_cmd}' to update it{_hint}.",
                 file=sys.stderr,
             )
 
