@@ -32,6 +32,7 @@ from graphify.extractors.r import extract_r
 from graphify.extractors.razor import extract_razor
 from graphify.extractors.rust import extract_rust
 from graphify.extractors.shader import extract_glsl, extract_hlsl, extract_slang
+from graphify.extractors.shaderlab import extract_shaderlab
 from graphify.extractors.sln import extract_sln
 from graphify.extractors.solidity import extract_solidity
 from graphify.extractors.spirv import extract_spirv
@@ -70,6 +71,7 @@ LANGUAGE_EXTRACTORS: dict[str, Callable[[Path], dict]] = {
     "r": extract_r,
     "razor": extract_razor,
     "rust": extract_rust,
+    "shaderlab": extract_shaderlab,
     "slang": extract_slang,
     "sln": extract_sln,
     "solidity": extract_solidity,
