@@ -26,6 +26,7 @@ except Exception:
 # Defined once in graphify.paths so the security/callflow path guards honour the
 # same override (#1423).
 from graphify.paths import GRAPHIFY_OUT as _GRAPHIFY_OUT
+from graphify.proc import no_window_kwargs
 
 # Install/uninstall subsystem moved to graphify/install.py; re-exported here so
 # `from graphify.__main__ import <name>` keeps working unchanged.
@@ -399,7 +400,10 @@ def _opencode_loads_current_plugin() -> bool:
     if exe is None:
         return False
     try:
-        out = subprocess.run([exe, "--version"], capture_output=True, text=True, timeout=10).stdout
+        out = subprocess.run(
+            [exe, "--version"], capture_output=True, text=True, timeout=10,
+            **no_window_kwargs(),
+        ).stdout
     except (OSError, subprocess.SubprocessError):
         return False
     found = re.search(r"(\d+)\.(\d+)\.(\d+)", out)
@@ -801,7 +805,7 @@ def _reexec(argv: list[str], env: dict[str, str], windows: bool | None = None) -
         import subprocess
         sys.stdout.flush()
         sys.stderr.flush()
-        raise SystemExit(subprocess.run(argv, env=env).returncode)
+        raise SystemExit(subprocess.run(argv, env=env).returncode)  # console: inherit - interactive child
     os.execvpe(argv[0], argv, env)
 
 

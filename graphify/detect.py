@@ -24,6 +24,7 @@ from graphify.google_workspace import (
 )
 from graphify.paths import GRAPHIFY_OUT, GRAPHIFY_OUT_NAME, os_long_path, out_path
 from graphify.rcfile import activate_language_overrides, cache_salt, effective_suffix
+from graphify.proc import no_window_kwargs
 
 
 class FileType(str, Enum):
@@ -1419,6 +1420,7 @@ def _git_tracked_path_keys(root: Path) -> tuple[set[str], set[str]]:
             check=False,
             timeout=30,
             env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"},
+            **no_window_kwargs(),
         )
     except (OSError, subprocess.SubprocessError):
         return set(), set()
@@ -1589,6 +1591,7 @@ def _git_global_excludes(vcs_root: Path) -> Path | None:
             check=False,
             timeout=10,
             env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"},
+            **no_window_kwargs(),
         )
         if proc.returncode == 0:
             configured = proc.stdout.decode("utf-8", errors="replace").strip()

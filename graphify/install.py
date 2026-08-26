@@ -3007,7 +3007,7 @@ def dispatch_install_cli(cmd: str) -> bool:
                 sys.exit(1)
             import subprocess
             verb = "install" if sys.argv[3] == "install" else "remove"
-            result = subprocess.run([pi, verb, str(package_path)], check=False)
+            result = subprocess.run([pi, verb, str(package_path)], check=False)  # console: inherit - user watches pi output
             if result.returncode:
                 sys.exit(result.returncode)
         else:
