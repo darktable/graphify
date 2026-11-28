@@ -670,10 +670,40 @@ def test_sigalrm_handler_kills_children_before_raising(name, body):
 
 def test_detached_launch_targets_graphify_python():
     """The launcher must run via the resolved $GRAPHIFY_PYTHON, not a bare
-    `python`, so it uses the same interpreter the detection block selected."""
+    `python`, so it uses the same interpreter the detection block selected.
+    $_GFY_LAUNCH is that interpreter, swapped for its pythonw.exe sibling on
+    Windows so no console window flashes during the commit."""
     snippet = _detached_launch(_REBUILD_BODY_COMMIT)
-    assert snippet.startswith('"$GRAPHIFY_PYTHON" -c "')
+    assert snippet.startswith('_GFY_LAUNCH="$GRAPHIFY_PYTHON"')
+    assert '"$_GFY_LAUNCH" -c "' in snippet
+    assert "pythonw.exe" in snippet
     assert "nohup" not in snippet
+
+
+def test_pythonw_swap_only_applies_to_an_existing_sibling(tmp_path):
+    """The swap picks pythonw only when it exists beside the interpreter, and
+    is a no-op otherwise (every POSIX install), so the rebuild still launches."""
+    import subprocess as _sp
+    from graphify.hooks import _PYTHONW_SWITCH
+
+    script = _PYTHONW_SWITCH + 'echo "$_GFY_LAUNCH"\n'
+
+    def launch(given):
+        res = _sp.run(["sh", "-c", script], capture_output=True, text=True,
+                      env={**os.environ, "GRAPHIFY_PYTHON": given})
+        assert res.returncode == 0, res.stderr
+        return res.stdout.strip()
+
+    for given in ("/usr/bin/python3", "/usr/bin/python", "python"):
+        assert launch(given) == given
+    exe = tmp_path / "python.exe"
+    exe.write_text("")
+    exe.chmod(0o755)
+    assert launch(exe.as_posix()) == exe.as_posix()  # no sibling yet
+    w = tmp_path / "pythonw.exe"
+    w.write_text("")
+    w.chmod(0o755)
+    assert launch(exe.as_posix()) == w.as_posix()
 
 
 def test_installed_hooks_contain_no_nohup(tmp_path):
